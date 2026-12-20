@@ -1,3 +1,5 @@
+https://chatgpt.com/c/6b25396d-2140-83ec-9888-daed6068d982
+
 CREATE DATABASE game_review_db;
 
 
