@@ -1,0 +1,34 @@
+CREATE DATABASE game_review_db;
+
+
+CREATE TABLE games (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    title VARCHAR(200) NOT NULL,
+    platform TEXT[] NOT NULL DEFAULT '{}'
+);
+
+
+CREATE TABLE authors (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    name VARCHAR(100) NOT NULL,
+    verified BOOLEAN DEFAULT FALSE
+);
+
+
+CREATE TABLE reviews (
+    id BIGINT GENERATED ALWAYS AS IDENTITY PRIMARY KEY,
+    rating SMALLINT NOT NULL CHECK (rating BETWEEN 1 AND 10),
+    content TEXT NOT NULL,
+    author_id BIGINT NOT NULL,
+    game_id BIGINT NOT NULL,
+
+    CONSTRAINT fk_author
+        FOREIGN KEY (author_id)
+        REFERENCES authors(id)
+        ON DELETE CASCADE,
+
+    CONSTRAINT fk_game
+        FOREIGN KEY (game_id)
+        REFERENCES games(id)
+        ON DELETE CASCADE
+);
